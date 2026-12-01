@@ -1,8 +1,11 @@
 import { Link } from "react-router"
 
-export default function NavBar({ user }) {
+export default function NavBar({ user, isLoggedIn, logout }) {
 
-    const isLoggedIn = user.username;
+    function handleClick(e) {
+        // reset state and remove token
+        logout()
+    }
 
     return (
         <ul>
@@ -10,9 +13,14 @@ export default function NavBar({ user }) {
                 {isLoggedIn && 'Welcome ' + user.username + '!'}
             </div>
             {isLoggedIn &&
-                <li>
-                    <Link to="/">Home</Link>
-                </li>
+                <>
+                    <li>
+                        <Link to="/">Home</Link>
+                    </li>
+                    <li onClick={handleClick} id="logout">
+                        Logout
+                    </li>
+                </>
             }
             {/* if there is no username, we are not logged in  */}
             {!isLoggedIn &&
