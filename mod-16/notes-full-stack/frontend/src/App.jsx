@@ -7,6 +7,10 @@ import Login from "./pages/Login"
 import Register from "./pages/Register"
 import NavBar from "./components/NavBar"
 
+// bring in our environment variable 
+export const BASE_URL = import.meta.env.VITE_BASE_URL
+
+console.log(BASE_URL)
 
 export default function App() {
 
@@ -16,7 +20,7 @@ export default function App() {
 
   async function checkLoggedInUser() {
     try {
-      const response = await fetch('http://localhost:3000/api/users', {
+      const response = await fetch(BASE_URL + '/api/users', {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem("token")
         }
@@ -29,7 +33,7 @@ export default function App() {
         throw new Error(data)
       }
 
-      // if the token valid then save the user data
+      // if the token is valid then save the user data
       console.log(data);
       setUser(data)
       

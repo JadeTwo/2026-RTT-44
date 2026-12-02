@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { BASE_URL } from "../App";
 
 export default function Login({ setUser }) {
 
@@ -15,7 +16,7 @@ export default function Login({ setUser }) {
         e.preventDefault();
         try {
             // send off our form data to our register route (in our backend)
-            const response = await fetch('http://localhost:3000/api/users/login', {
+            const response = await fetch(BASE_URL + '/api/users/login', {
                 method: 'POST',
                 body: JSON.stringify(form),
                 headers: {

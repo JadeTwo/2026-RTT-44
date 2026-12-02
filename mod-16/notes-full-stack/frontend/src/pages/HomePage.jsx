@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 
+import { BASE_URL } from "../App";
+
 export default function HomePage() {
 
     const [notes, setNotes] = useState([])
@@ -10,7 +12,7 @@ export default function HomePage() {
 
     async function getNotes() {
         try {
-            const response = await fetch('http://localhost:3000/api/notes', {
+            const response = await fetch(BASE_URL + '/api/notes', {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem("token")
                 }
@@ -45,7 +47,7 @@ export default function HomePage() {
                 content: contentRef.current.value
             }
 
-            const response = await fetch('http://localhost:3000/api/notes', {
+            const response = await fetch(BASE_URL + '/api/notes', {
                 method: 'POST',
                 body: JSON.stringify(note),
                 headers: {
@@ -81,7 +83,7 @@ export default function HomePage() {
                 <div key={note._id} className="note">
                     <div>{note.title}</div>
                     <div>{note.content}</div>
-                    <div>{note.createdAt}</div>
+                    <div>{new Date(note.createdAt).toLocaleDateString() + " " +  new Date(note.createdAt).toLocaleTimeString()}</div>
                 </div>
             )}
         </div>
