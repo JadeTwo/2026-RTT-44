@@ -15,7 +15,15 @@ export default function HomePage() {
                     Authorization: 'Bearer ' + localStorage.getItem("token")
                 }
             })
+
             const data = await response.json()
+            
+            // check if response was unsuccessful (failed)
+            if (!response.ok) {
+                // once we throw this error we go directly to the catch 
+                throw new Error(data)
+            }
+
             // take our notes data and store it in our state 
             setNotes(data);
         } catch (e) {

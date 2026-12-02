@@ -4,6 +4,19 @@ const router = express.Router();
 
 import User from '../models/User.js'
 import { signToken } from '../utils/auth.js'
+
+import { authMiddleware } from '../utils/auth.js';
+
+// GET /api/users - Verify the token and send back basic user info
+router.get('/', authMiddleware, async (req, res) => {
+  try {
+    // taking the token payload with user info and sending it back
+    res.status(200).json(req.user)
+  } catch (e) {
+    res.status(400).json({ message: e.message })
+  }
+})
+
  
 // POST /api/users/register - Create a new user
 router.post('/register', async (req, res) => {
